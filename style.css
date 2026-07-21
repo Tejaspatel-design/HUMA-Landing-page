@@ -1,0 +1,271 @@
+*{
+  margin: 0;
+  padding: 0;
+}
+body{
+  min-height: 100vh; 
+  background-color: #050508; 
+  background-image:radial-gradient(circle at 50% 30%, #1c1535 4%, #0a0b10 60%, #050508 220%);
+  color: #ffffff; 
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.nav-bar {
+    list-style: none;
+    position: fixed;
+    top: 0; 
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%; 
+    max-width: 1450px;
+    height: 82px;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1px solid transparent;
+    border-radius: 0px;
+    box-shadow: none;
+    transition: 0.6s;
+    flex-direction: row;
+}
+.nav-links {
+    display: flex;
+    flex-direction: row; 
+    gap: 32px; 
+    align-items: center; 
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.nav-links li {
+    font-weight: 500;
+    position: relative;
+    color: #94A3B8; 
+    padding-bottom: 6px; 
+    transition: color 0.3s ease;
+    cursor: pointer;
+}
+.nav-links li::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0; 
+    height: 2px;
+    background-color: #ffffff;
+    transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.nav-links li:hover {
+    color: #ffffff; 
+}
+.nav-links li:hover::after {
+    width: 100%;
+}
+.nav-bar.scrolled {
+    top: 14px; 
+    width: 50%; 
+    background: rgba(10, 15, 28, 0.55);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 40px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    transition: 0.6s;
+}
+.nav-bar.scrolled:hover {
+    transform: translateX(-50%) translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+.lgnBtn {
+    padding: 14px 30px;
+    border-radius: 999px;
+    background: white;
+    color: #111;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.lgnBtn .lgn-arrow {
+    opacity: 0;
+    max-width: 0; 
+    transform: translateX(-10px); 
+    display: inline-block;
+    overflow: hidden; 
+    transition: opacity 0.35s ease, max-width 0.35s ease, transform 0.35s ease;
+}
+.lgnBtn:hover {
+    transform: translateY(-3px); 
+    box-shadow: 0 12px 30px rgba(255, 255, 255, 0.2);
+}
+.lgnBtn:hover .lgn-arrow {
+    opacity: 1; 
+    max-width: 20px; 
+    transform: translateX(4px); 
+}
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    min-height: 100vh;
+    padding: 220px 5% 40px; 
+    max-width: 1450px;
+    margin: 0 auto;
+    gap: 40px;
+}
+.hero-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.body-placeholder {
+    width: 100%;
+    height: 500px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+.hero-left{
+max-width:600px;
+display:flex;
+flex-direction:column;
+gap:28px;
+}
+.beta-tag {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 8px 18px;
+    margin-bottom: 12px;
+    border-radius: 999px;
+    color: #2DD4BF;
+    font-size: 14px;
+    font-weight: 600;
+    overflow: hidden; 
+    z-index: 0;
+    box-shadow: 0 0 12px rgba(45, 212, 191, 0.1);
+}
+.beta-tag::before {
+    content: '';
+    position: absolute;
+    inset: 1px; 
+    border-radius: 999px;
+    background: #07090E; 
+    z-index: -1; 
+}
+.beta-tag::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 250px; 
+    height: 250px;
+    background: conic-gradient(from 0deg, transparent 60%, #2DD4BF 100%);
+    z-index: -2;
+    animation: rotate-light 2.5s linear infinite;
+}
+@keyframes rotate-light {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+.hero-title{
+font-size:72px;
+font-weight:800;
+line-height:1.1;
+letter-spacing:-2px;
+}
+.hero-title span{
+display:block;
+}
+.hero-description{
+font-size:20px;
+line-height:1.8;
+color:#94A3B8;
+max-width:520px;
+}
+.gradient-text{
+background:
+linear-gradient(
+90deg,
+#2DD4BF,
+#7C3AED,
+#EC4899,
+#2DD4BF
+);
+background-size:300%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:gradientMove 7s linear infinite;
+}
+@keyframes gradientMove{
+0%{
+background-position:0%;
+}
+100%{
+background-position:300%;
+}
+}
+.hero-buttons {
+    display: flex;
+    flex-direction: row;
+    gap: 16px; 
+    margin-top: 15px;
+}
+.primary-btn, .secondary-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 12px 28px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2DD4BF 0%, #7C3AED 50%, #2DD4BF 100%);
+    background-size: 200% auto;
+    background-position: 0% center;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.btn-text, .btn-arrow {
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.btn-arrow {
+    opacity: 0.7;
+    transform: translateX(-4px);
+}
+.primary-btn:hover, .secondary-btn:hover {
+    background-position: 100% center;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 
+                0 8px 24px rgba(124, 58, 237, 0.4);
+    transform: translateY(-2px);
+}
+.primary-btn:hover .btn-text, .secondary-btn:hover .btn-text {
+    transform: translateX(-2px);
+}
+.primary-btn:hover .btn-arrow, .secondary-btn:hover .btn-arrow {
+    opacity: 1;
+    transform: translateX(4px);
+}
