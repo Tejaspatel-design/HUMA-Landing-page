@@ -186,7 +186,8 @@ body {
 .gradient-text {
     background: linear-gradient(90deg, #2DD4BF, #7C3AED, #EC4899, #2DD4BF);
     background-size: 300%;
-    -webkit-background-clip: text;
+   
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     animation: gradientMove 7s linear infinite;
 }
@@ -215,6 +216,7 @@ body {
     background-position: 0% center;
     box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
     font-size: 15px;
+    color: #ffffff;
     font-weight: 600;
     border: none;
     cursor: pointer;
@@ -294,7 +296,7 @@ body {
     font-size: 42px;
     font-weight: 800;
     background: linear-gradient(90deg, #fff, #94A3B8);
-    -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     line-height: 1;
 }
@@ -393,4 +395,824 @@ body {
     display: flex;
     flex-direction: column; 
     align-items: center;
+}
+/* --- CHAPTER 2: WHY HUMA --- */
+.chapter-section {
+    padding: 120px 5%;
+    max-width: 1450px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+.premium-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(45, 212, 191, 0.1);
+    border: 1px solid rgba(45, 212, 191, 0.3);
+    color: #2DD4BF;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 24px;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 700px;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-size: 64px; /* Increased from 48px to make it massive */
+    font-weight: 800;
+    margin-bottom: 20px;
+    letter-spacing: -2px;
+    min-height: 75px; /* Prevents the page from jumping while typing */
+    display: flex;
+    justify-content: center;
+}
+
+.section-header p {
+    color: #94A3B8;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* --- COMPARISON CARDS --- */
+.comparison-container {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 80px;
+}
+
+.compare-card {
+    flex: 1;
+    border-radius: 24px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.compare-card.traditional {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.compare-card.huma-way {
+    background: rgba(20, 25, 40, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(124, 58, 237, 0.4);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(124, 58, 237, 0.1);
+}
+
+.glow-bg {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, transparent 60%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.compare-header {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+}
+
+.traditional .compare-header { color: #64748B; }
+
+.compare-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.compare-list li {
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.traditional .compare-list li { color: #64748B; }
+.huma-way .compare-list li { color: #F8FAFC; }
+
+.icon-x { color: #EF4444; font-weight: bold; font-size: 20px; }
+.icon-check { color: #2DD4BF; font-weight: bold; font-size: 20px; }
+
+/* --- BENTO GRID --- */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.bento-card {
+    background: rgba(20, 25, 40, 0.4);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 36px;
+    /* CSS transition handles the snap-back when the mouse leaves */
+    transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+    transform-style: preserve-3d; /* Allows the content inside to pop out */
+    overflow: hidden;
+}
+.bento-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    /* Uses CSS variables updated by JS */
+    background: radial-gradient(circle 250px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(45, 212, 191, 0.15), transparent 80%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+.bento-card:hover::before {
+    opacity: 1; /* Reveals the glow on hover */
+}
+.bento-card:hover {
+    border-color: rgba(45, 212, 191, 0.4);
+    background: rgba(25, 30, 50, 0.6);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(45, 212, 191, 0.05);
+}
+.bento-card > * {
+    position: relative;
+    z-index: 1;
+}
+.bento-card > * {
+    transform: translateZ(30px);
+    pointer-events: none; /* Prevents text hovering from interfering with the tilt math */
+}
+.bento-card.wide {
+    grid-column: span 1.5; /* Makes the bottom two cards stretch perfectly across the 3-column space */
+}
+
+/* Fix for standard CSS Grid fractions on .wide */
+@media (min-width: 1024px) {
+    .bento-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+    .bento-card {
+        grid-column: span 2;
+    }
+    .bento-card.wide {
+        grid-column: span 3;
+    }
+}
+
+.bento-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #F8FAFC;
+    margin-bottom: 12px;
+}
+
+/* --- SCROLL REVEAL ANIMATIONS --- */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.reveal-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* --- CHAPTER 3: SYSTEMS ACCORDION --- */
+.systems-accordion {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    max-width: 1300px;
+    height: 550px;
+    margin-top: 20px;
+}
+
+.system-card {
+    position: relative;
+    flex: 1; /* Default width */
+    background: rgba(20, 25, 40, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 30px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s ease;
+    display: flex;
+    align-items: flex-end;
+}
+
+/* On hover, this card takes up 3x the space */
+.system-card:hover {
+    flex: 3;
+    border-color: var(--sys-color);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(255, 255, 255, 0.03);
+}
+
+/* Background gradient simulation for the organ (until you add real images) */
+.sys-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, var(--sys-color) 0%, transparent 60%);
+    opacity: 0.1;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    z-index: 0;
+}
+
+.system-card:hover .sys-bg {
+    opacity: 0.25;
+    transform: scale(1.1);
+}
+
+.sys-content {
+    position: relative;
+    z-index: 1;
+    padding: 30px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sys-icon {
+    font-size: 40px;
+    background: rgba(0, 0, 0, 0.3);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.4s ease;
+}
+
+.system-card:hover .sys-icon {
+    transform: translateY(-10px);
+    border-color: var(--sys-color);
+}
+
+.sys-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.sys-info h3 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #F8FAFC;
+    margin-bottom: 4px;
+    white-space: nowrap; /* Prevents text wrapping while squeezed */
+}
+
+.sys-info p {
+    color: #94A3B8;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+/* The Explore Button (Hidden by default) */
+/* --- THE DYNAMIC BUTTON EFFECT --- */
+.sys-btn {
+    margin-top: 24px;
+    padding: 12px 28px;
+    background: #fffefe;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #070707;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    
+    /* Animation initial state for accordion reveal */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.system-card:hover .sys-btn {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.1s;
+}
+
+/* Individual Button Elements */
+.sys-btn .btn-dot {
+    position: absolute;
+    left: 20px;
+    font-size: 10px;
+    opacity: 0;
+    transform: translateX(-15px);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.sys-btn .btn-text {
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: inline-block;
+}
+
+.sys-btn .btn-arrow {
+    margin-left: 8px;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: inline-block;
+}
+
+/* Hover State Interactions */
+.sys-btn:hover {
+    background: #000000;
+    color: #fcfafa;
+    border-color: #fff;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.sys-btn:hover .btn-dot {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.sys-btn:hover .btn-text {
+    transform: translateX(12px); /* Shifts right to make room for the dot */
+}
+
+.sys-btn:hover .btn-arrow {
+    opacity: 0;
+    transform: translateX(20px); /* Flies out of frame */
+}
+/* --- CHAPTER 4: AI REPORTS --- */
+.ai-reports {
+    padding: 140px 5%;
+    max-width: 1450px;
+    margin: 0 auto;
+}
+
+.report-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.report-text h2 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+    color: #F8FAFC;
+}
+
+.report-text p {
+    color: #94A3B8;
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.report-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.report-features li {
+    font-size: 16px;
+    color: #F8FAFC;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* --- THE STATUS WINDOW (Report Visual) --- */
+.status-window {
+    background: rgba(15, 20, 30, 0.7);
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(124, 58, 237, 0.1);
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 0; /* Override default glass-panel padding */
+    overflow: hidden;
+}
+
+.status-header {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 16px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: monospace; /* Gives it that raw system feel */
+    font-size: 14px;
+    color: #94A3B8;
+}
+
+.blink-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #EF4444;
+    border-radius: 50%;
+    margin-right: 6px;
+    animation: blink 1.5s infinite;
+}
+
+.status-body {
+    padding: 30px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.stat-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #F8FAFC;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.stat-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.stat-bar-fill {
+    height: 100%;
+    width: 0; /* Starts at 0, JavaScript will animate it */
+    border-radius: 999px;
+    transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cyan-fill { background: #2DD4BF; box-shadow: 0 0 10px rgba(45, 212, 191, 0.5); }
+.purple-fill { background: #7C3AED; box-shadow: 0 0 10px rgba(124, 58, 237, 0.5); }
+
+.terminal-box {
+    margin-top: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+    padding: 16px;
+    font-family: monospace;
+    font-size: 13px;
+    color: #64748B;
+    line-height: 1.6;
+}
+
+.terminal-box .highlight-text {
+    color: #2DD4BF;
+}
+/* --- CHAPTER 4: 4-STEP PROCESS TIMELINE --- */
+.step-process {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 30px;
+    position: relative;
+}
+
+/* The vertical connecting line */
+.step-process::before {
+    content: '';
+    position: absolute;
+    left: 19px; /* Aligns with the center of the 40px step-number */
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 0;
+}
+
+.step {
+    display: flex;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #0a0b10;
+    border: 2px solid #2DD4BF;
+    color: #2DD4BF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+    box-shadow: 0 0 15px rgba(45, 212, 191, 0.2);
+}
+
+.step-content {
+    padding-top: 8px; /* Aligns text with the center of the circle */
+}
+
+.step-content h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #F8FAFC;
+    margin-bottom: 6px;
+}
+
+.step-content p {
+    font-size: 15px;
+    color: #94A3B8;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* --- MEDICAL DISCLAIMER --- */
+.medical-disclaimer {
+    margin-top: 40px;
+    padding: 16px 20px;
+    background: rgba(239, 68, 68, 0.05); /* Very subtle red background */
+    border-left: 3px solid #EF4444; /* Strong red indicator line */
+    border-radius: 0 8px 8px 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.icon-alert {
+    font-size: 18px;
+}
+
+.medical-disclaimer p {
+    font-size: 13px;
+    color: #CBD5E1;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.medical-disclaimer strong {
+    color: #F8FAFC;
+    display: block;
+    margin-bottom: 4px;
+}
+/* --- CHAPTER 5: INSPIRATION & CTA --- */
+.inspiration-section {
+    padding: 100px 0 150px; /* Removes horizontal padding for full-bleed marquee */
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
+.marquee-container {
+    /* Break out of margins to span full screen */
+    width: 100vw;
+    position: relative;
+    /* Ultra-clean transparent styling */
+    background: transparent;
+    color: #FFFFFF; 
+    border: none;
+    padding: 20px 0;
+    transform: rotate(-2deg); 
+    
+    overflow: hidden;
+    white-space: nowrap;
+    z-index: 2;
+    
+    /* Fades the start and end to transparent */
+    -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.marquee-content {
+    display: inline-block;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    animation: scroll-marquee 25s linear infinite; 
+}
+
+.marquee-separator {
+    margin: 0 40px;
+    opacity: 0.5;
+}
+
+@keyframes scroll-marquee {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0%); } 
+}
+/* --- THE FACT CAROUSEL --- */
+/* --- THE FACT CAROUSEL FADE FIX --- */
+.fact-carousel-wrapper {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 20px 0;
+}
+/* Fades the edges of the carousel so cards emerge/disappear smoothly */
+.fact-carousel-wrapper::before,
+.fact-carousel-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 4%; /* Changed from 15% to 4% */
+    z-index: 2;
+    pointer-events: none;
+}
+.fact-carousel-wrapper::before {
+    left: 0;
+    background: linear-gradient(to right, #050508, transparent);
+}
+.fact-carousel-wrapper::after {
+    right: 0;
+    background: linear-gradient(to left, #050508, transparent);
+}
+
+.fact-carousel {
+    display: flex;
+    gap: 30px;
+    width: max-content;
+    animation: scroll-carousel 40s linear infinite;
+}
+
+/* Pauses the scrolling if the user hovers over a fact to read it */
+.fact-carousel:hover {
+    animation-play-state: paused;
+}
+
+@keyframes scroll-carousel {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.fact-card {
+    background: rgba(20, 25, 40, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 32px; /* Increased from 24px for more breathing room */
+    width: 420px; /* Increased from 320px to make the cards significantly wider */
+    display: flex;
+    flex-direction: column;
+    gap: 16px; /* Increased gap slightly to balance the larger text */
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), 
+                border-color 0.4s ease, 
+                box-shadow 0.4s ease,
+                background 0.4s ease;
+}
+.fact-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(45, 212, 191, 0.5); 
+    background: rgba(45, 212, 191, 0.05); 
+    box-shadow: 0 15px 35px rgba(45, 212, 191, 0.15), 
+                inset 0 0 20px rgba(45, 212, 191, 0.08);
+}
+.fact-icon {
+    font-size: 36px; /* Scaled up from 28px to match the new card size */
+    transition: transform 0.3s ease;
+}
+
+.fact-card:hover .fact-icon {
+    transform: scale(1.1); 
+}
+
+.fact-card p {
+    color: #94A3B8;
+    font-size: 18px; /* Increased from 15px for much better legibility */
+    line-height: 1.6;
+}
+/* --- THE INSPIRATION STORY --- */
+.story-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 5%;
+}
+
+.story-container h2 {
+    font-size: 48px;
+    font-weight: 800;
+    color: #F8FAFC;
+    margin-bottom: 30px;
+}
+
+.story-text {
+    background: rgba(255, 255, 255, 0.02);
+    border-left: 4px solid #7C3AED;
+    padding: 30px 40px;
+    border-radius: 0 16px 16px 0;
+    text-align: left;
+    margin-bottom: 40px;
+}
+
+.story-text p {
+    color: #CBD5E1;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+.story-text p:last-child {
+    margin-bottom: 0;
+}
+ /* Huma Footer Styles */
+.huma-footer {
+    background: #020203; 
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 80px 5% 40px;
+    margin-top: auto;
+}
+
+.footer-content {
+    max-width: 1450px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 60px;
+    margin-bottom: 60px;
+}
+
+.footer-brand .logo-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #F8FAFC;
+    margin-bottom: 12px;
+}
+
+.footer-brand p {
+    color: #64748B;
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 80px;
+    flex-wrap: wrap;
+}
+
+.link-column h4 {
+    color: #F8FAFC;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.link-column ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.link-column ul li {
+    color: #94A3B8;
+    font-size: 14px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.link-column ul li:hover {
+    color: #2DD4BF;
+}
+
+.footer-bottom {
+    max-width: 1450px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 24px;
+    text-align: center;
+    color: #64748B;
+    font-size: 13px;
 }

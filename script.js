@@ -100,3 +100,108 @@ window.addEventListener('resize', () => {
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
 });
+// --- SCROLL REVEAL ANIMATIONS ---
+// --- TYPEWRITER EFFECT LOGIC ---
+const typeTarget = document.getElementById('typewriter-text');
+const textToType = typeTarget ? typeTarget.getAttribute('data-text') : '';
+let charIndex = 0;
+let isTyping = false;
+
+function typeWriter() {
+    if (charIndex < textToType.length) {
+        // Add a blinking cursor effect
+        typeTarget.innerHTML = textToType.substring(0, charIndex + 1) + '<span style="color: #2DD4BF; border-right: 3px solid #2DD4BF; padding-right: 2px; animation: blink 1s step-end infinite;"></span>';
+        charIndex++;
+        setTimeout(typeWriter, 50); // Adjust typing speed here (lower is faster)
+    } else {
+        // Remove the cursor when finished
+        typeTarget.innerHTML = textToType; 
+    }
+}
+
+// --- SCROLL REVEAL ANIMATIONS ---
+const revealElements = document.querySelectorAll('.reveal-on-scroll');
+
+const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            
+            // 1. Typewriter Logic (already exists)
+            if (entry.target.classList.contains('section-header') && !isTyping) {
+                isTyping = true;
+                setTimeout(typeWriter, 400); 
+            }
+
+            // 2. NEW: Stat Bar Animation Logic
+            // If the element revealed is the report visual, trigger the bars
+            if (entry.target.classList.contains('report-visual')) {
+                const bars = entry.target.querySelectorAll('.stat-bar-fill');
+                bars.forEach(bar => {
+                    // Grab the target width from the HTML data attribute and apply it
+                    const targetWidth = bar.getAttribute('data-width');
+                    setTimeout(() => {
+                        bar.style.width = targetWidth;
+                    }, 300); // Slight delay so the user sees them fill
+                });
+            }
+            
+            observer.unobserve(entry.target); 
+        }
+    });
+}, {
+    root: null,
+    threshold: 0.15, 
+    rootMargin: "0px 0px -50px 0px"
+});
+
+revealElements.forEach(element => {
+    revealObserver.observe(element);
+});
+// --- 3D TILT & GLOW EFFECT FOR BENTO CARDS ---
+const bentoCards = document.querySelectorAll('.bento-card');
+
+bentoCards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+        card.style.transition = 'none'; 
+        
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left; 
+        const y = e.clientY - rect.top; 
+        
+        // Feed coordinates to CSS for the glow effect
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+        
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        const rotateX = ((y - centerY) / centerY) * -8; 
+        const rotateY = ((x - centerX) / centerX) * 8;
+        
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+    });
+    
+    card.addEventListener('mouseleave', () => {
+        card.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s ease, border-color 0.4s ease';
+        card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)`;
+    });
+});
+// --- SEAMLESS INFINITE SCROLL LOGIC (Marquee & Carousel) ---
+
+// 1. Clone Marquee Content
+const marqueeContent = document.querySelector('.marquee-content');
+if (marqueeContent) {
+    const clone = marqueeContent.innerHTML;
+    marqueeContent.innerHTML += clone; // Duplicates the content inline
+}
+
+// 2. Clone Fact Carousel Cards
+const factTrack = document.getElementById('fact-track');
+if (factTrack) {
+    const cards = Array.from(factTrack.children);
+    cards.forEach(card => {
+        const clone = card.cloneNode(true);
+        factTrack.appendChild(clone);
+    });
+}
