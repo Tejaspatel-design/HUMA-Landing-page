@@ -17,57 +17,98 @@
                 <li>3D Anatomy</li>
                 <li>About</li>
             </div>
-           <li>
-    <button class="lgnBtn">
-        Login <span class="lgn-arrow">→</span>
-    </button>
-</li>
+            <li>
+                <button class="lgnBtn">
+                    Login <span class="lgn-arrow">→</span>
+                </button>
+            </li>
         </ul>
     </nav>
-    
     <section class="hero">
+        <!-- LEFT COLUMN: Context & Data -->
         <div class="hero-left">
             <span class="beta-tag">
                 ✨ Next Gen Anatomy Platform
             </span>
             <h1 class="hero-title">
-                The Future of Human Anatomy
-                <span>starts inside</span>
-                <span class="gradient-text">HUMA.</span>
+                <span class="light-text">The Future of</span>
+                <span class="light-text">Anatomy starts in</span>
+                <span class="gradient-text bold-text">HUMA.</span>
             </h1>
-    <!-- 3. The Supporting Description -->
-    <p class="hero-description">
-        Explore the human body using
-        AI-powered medical explanations,
-        interactive 3D anatomy,
-        and immersive learning.
-    </p>
-    
-    <!-- 4. The Side-by-Side Buttons -->
-    <div class="hero-buttons">
-        <button class="primary-btn">
-            <span class="btn-text">Explore Anatomy</span>
-            <span class="btn-arrow">→</span>
-        </button>
-        <button class="secondary-btn">
-            Watch Demo
-             <span class="btn-arrow">→</span>
-        </button>
-    </div>
-</div>
+            <p class="hero-description">
+                Explore the human body using AI-powered medical explanations, interactive 3D anatomy, and immersive learning.
+            </p>
+            <div class="hero-buttons">
+                <button class="primary-btn">
+                    <span class="btn-text">Explore Anatomy</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+                <button class="secondary-btn">
+                    Learn More <span class="btn-arrow">→</span>
+                </button>
+            </div>
+            
+            <!-- Replaced Patient Profile with 3D Model Controls -->
+            <div class="glass-panel layer-controls">
+                <div class="panel-header">Model Controls</div>
+                <div class="panel-actions">
+                    <button class="action-btn outline">Toggle Skeletal View</button>
+                    <button class="action-btn outline">Highlight Nervous System</button>
+                </div>
+            </div>
+        </div>
+        <div class="hero-center">
+            <div class="bg-typography">HUMA</div>
+            <div class="body-canvas-container" id="anatomy-canvas">
+             
             </div>
         </div>
         <div class="hero-right">
-            <div class="body-placeholder">
-                HUMAN BODY
+            <div class="quick-stats">
+                <div class="stat-item">
+                    <h3>40+</h3>
+                    <p>Smart Sensors</p>
+                </div>
+                <div class="stat-item">
+                    <h3>4M+</h3>
+                    <p>Micro Pixels</p>
+                </div>
+            </div>
+            <div class="glass-panel diagnostics-panel">
+                <div class="panel-header">System Diagnostics</div>
+                <div class="panel-data">
+                    <span class="data-label">Anatomy View</span>
+                    <span class="data-value">FULL BODY</span>
+                </div>
+                <div class="panel-actions">
+                    <button class="action-btn outline">Run Neural Analysis</button>
+                    <button class="action-btn filled">Generate Report</button>
+                </div>
             </div>
         </div>
     </section>
-    <section>
-        <div class="demo">   
 
+    <section class="features-section">
+        <div class="section-header">
+            <p class="section-tag">
+                Why HUMA?
+            </p>
+            <h2>
+                Everything you need to understand the human body.
+            </h2>
+            <p>
+                Combining AI, interactive 3D visualization,
+                and intelligent report analysis into one platform.
+            </p>
+        </div>
+        <div class="feature-grid">
+            Card 1
+            Card 2
+            Card 3
         </div>
     </section>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
