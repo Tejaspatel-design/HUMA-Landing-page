@@ -7,7 +7,18 @@ window.addEventListener('scroll', () => {
     navbar.classList.remove('scrolled');
   }
 });
-
+// --- PRELOADER LOGIC ---
+window.addEventListener('load', () => {
+    const preloader = document.getElementById('huma-preloader');
+    
+    // Gives the CSS loading bar animation time to finish (2.2 seconds)
+    setTimeout(() => {
+        // Fade out the preloader
+        preloader.classList.add('preloader-hidden');
+        // Allow the user to scroll again
+        document.body.classList.remove('loading');
+    }, 2200); 
+});
 // --- THREE.JS 3D CANVAS SETUP ---
 const canvasContainer = document.getElementById('anatomy-canvas');
 
